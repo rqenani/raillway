@@ -1,0 +1,74 @@
+
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chat WS</title>
+  <link rel="icon" href="/static/favicon.ico">
+  <style>
+    body { font-family: system-ui, Arial, sans-serif; margin: 0; }
+    header { background:#111; color:#fff; padding:10px 12px; display:flex; gap:10px; align-items:center; }
+    #app { display:flex; height: calc(100vh - 50px); }
+    #left { width: 280px; border-right:1px solid #ddd; padding:10px; overflow:auto; }
+    #main { flex:1; display:flex; flex-direction:column; }
+    #msgs { flex:1; padding:10px; overflow:auto; background:#fafafa; }
+    #send { border-top:1px solid #ddd; padding:8px; display:flex; gap:6px; }
+    .msg { background:#fff; border:1px solid #eee; border-radius:8px; padding:8px; margin:6px 0; }
+    .me { border-color:#aaf; background:#eef6ff; }
+    .other { border-color:#ddd; }
+    .row { display:flex; gap:6px; align-items:center; }
+    input, button { padding:8px; font-size:14px; }
+    .pill { padding:4px 8px; border-radius:999px; background:#eee; display:inline-block; margin-right:6px; }
+    small{color:#666}
+  </style>
+</head>
+<body>
+  <header>
+    <strong>Chat WS</strong>
+    <div id="status"></div>
+  </header>
+
+  <div id="auth" style="padding:14px;">
+    <h3>Hyr</h3>
+    <div class="row">
+      <input id="username" placeholder="username" />
+      <input id="password" type="password" placeholder="password" />
+      <button id="loginBtn">Login</button>
+      <button id="signupBtn">Signup</button>
+    </div>
+    <div><small id="authMsg"></small></div>
+  </div>
+
+  <div id="app" style="display:none;">
+    <div id="left">
+      <div class="row" style="margin-bottom:8px;">
+        <input id="q" placeholder="kërko përdorues..." style="flex:1;" />
+        <button id="searchBtn">Search</button>
+      </div>
+      <div id="users"></div>
+      <hr/>
+      <div><strong>Dialogs</strong></div>
+      <div id="dialogs"></div>
+      <hr/>
+      <div><strong>Room</strong></div>
+      <div class="row">
+        <input id="roomName" placeholder="p.sh. general" style="flex:1;" />
+        <button id="joinRoom">Hap</button>
+      </div>
+    </div>
+
+    <div id="main">
+      <div id="topic" style="padding:10px; border-bottom:1px solid #ddd;">—</div>
+      <div id="msgs"></div>
+      <form id="send" autocomplete="off">
+        <input id="msg" placeholder="Shkruaj mesazh..." style="flex:1;" />
+        <button>Send</button>
+      </form>
+    </div>
+  </div>
+
+  <audio id="beep" src="data:audio/wav;base64,UklGRlQAAABXQVZFZm10IBAAAAABAAEAESsAACJWAAACABYAAABkYXRhAAAAAA=="></audio>
+  <script src="/static/app.js"></script>
+</body>
+</html>
